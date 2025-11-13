@@ -1,0 +1,224 @@
+﻿@model IEnumerable<UNKNOWN_BLOGS.Models.Post>
+
+@{
+    ViewData["Title"] = "UNKNØWN BLOGS";
+}
+
+<div class="posts-container">
+    <h1>Recent Posts</h1>
+
+    <!-- Collapsible New Post Section -->
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <button class="toggle-btn" id="togglePostForm">+ New Post</button>
+
+        <form asp-action="Create" method="post" class="create-form hidden" id="postForm">
+            @Html.AntiForgeryToken()
+            <input type="text" name="title" placeholder="Post title" required />
+            <textarea name="body" placeholder="Write your post..." required></textarea>
+            <button type="submit">Publish</button>
+        </form>
+    }
+    else
+    {
+        <p class="login-notice">
+            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Index", "Posts")">Log in</a> to create a post.
+        </p>
+    }
+
+    <hr />
+
+    <!-- Posts List -->
+    @foreach (var post in Model)
+    {
+        <div class="post">
+            <h3>@post.Title</h3>
+            <p>@post.Body</p>
+
+            <button class="toggle-btn small-btn" data-comments-btn="@post.Id">💬 View Comments</button>
+
+            <div class="comments-section hidden" id="comments-@post.Id">
+                <h4>Comments</h4>
+
+                @if (post.Comments != null && post.Comments.Any())
+                {
+                    foreach (var comment in post.Comments)
+                    {
+                        <div class="comment">
+                            <strong>@comment.AuthorName:</strong> @comment.Body
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="no-comments">No comments yet.</p>
+                }
+
+                @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    <form asp-controller="Comments" asp-action="Create" method="post" class="comment-form">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="postId" value="@post.Id" />
+                        <textarea name="body" placeholder="Write a comment..." required></textarea>
+                        <button type="submit">Comment</button>
+                    </form>
+                }
+                else
+                {
+                    <p class="login-notice">
+                        <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Index", "Posts")">Log in</a> to comment.
+                    </p>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+<style>
+    body {
+        background-color: #0a0a0a;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .posts-container {
+        width: 80%;
+        max-width: 800px;
+        margin: 2rem auto;
+        background: #111;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.15);
+    }
+
+    h1, h3, h4 {
+        color: cyan;
+    }
+
+    .toggle-btn {
+        background: transparent;
+        border: 2px solid cyan;
+        color: cyan;
+        padding: 0.6rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .small-btn {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+        border-color: #00bcd4;
+        color: #00bcd4;
+    }
+
+    .toggle-btn:hover {
+        background: cyan;
+        color: black;
+    }
+
+    .create-form, .comment-form {
+        margin-bottom: 1.5rem;
+        background: #1a1a1a;
+        padding: 1rem;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.1);
+        transition: all 0.3s ease;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    input[type="text"], textarea {
+        width: 100%;
+        margin: 0.5rem 0;
+        padding: 0.7rem;
+        border: none;
+        border-radius: 8px;
+        background: #222;
+        color: white;
+        resize: vertical;
+    }
+
+    textarea {
+        min-height: 80px;
+    }
+
+    button {
+        background: cyan;
+        color: black;
+        font-weight: 600;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 0.5rem;
+    }
+
+        button:hover {
+            background: #00bcd4;
+        }
+
+    .post {
+        background: #121212;
+        padding: 1.5rem;
+        border-radius: 10px;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+    }
+
+    .comment {
+        background: #1e1e1e;
+        padding: 0.6rem;
+        border-radius: 6px;
+        margin: 0.4rem 0;
+        font-size: 0.9rem;
+    }
+
+    .no-comments {
+        font-size: 0.9rem;
+        color: #aaa;
+    }
+
+    .login-notice {
+        color: #aaa;
+        margin-top: 0.5rem;
+    }
+
+        .login-notice a {
+            color: cyan;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+            .login-notice a:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const toggleBtn = document.getElementById("togglePostForm");
+        const postForm = document.getElementById("postForm");
+
+        if (toggleBtn && postForm) {
+            toggleBtn.addEventListener("click", () => {
+                postForm.classList.toggle("hidden");
+                toggleBtn.textContent = postForm.classList.contains("hidden") ? "+ New Post" : "− Hide Form";
+            });
+        }
+
+        // Comment toggles
+        document.querySelectorAll("[data-comments-btn]").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const postId = btn.getAttribute("data-comments-btn");
+                const section = document.getElementById(`comments-${postId}`);
+                section.classList.toggle("hidden");
+                btn.textContent = section.classList.contains("hidden") ? "💬 View Comments" : "− Hide Comments";
+            });
+        });
+    });
+</script>

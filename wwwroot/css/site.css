@@ -1,0 +1,163 @@
+﻿/* 🌙 UNKNØWN BLOGS — Dark Neon Theme */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #121212;
+    color: #e0e0e0;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 🧭 Navbar */
+.navbar {
+    background: #1e1e1e;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 209, 255, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+    .navbar .container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+.logo {
+    font-weight: 600;
+    color: #00d1ff;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.navbar nav a {
+    color: #e0e0e0;
+    margin-left: 1.5rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+    .navbar nav a:hover {
+        color: #00d1ff;
+        text-shadow: 0 0 8px #00d1ff;
+    }
+
+/* 🧱 Blog Cards */
+.main-container {
+    flex: 1;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 2rem;
+}
+
+.blog-card {
+    background: #1f1f1f;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 0 10px rgba(0, 209, 255, 0.15);
+    transition: all 0.3s ease;
+}
+
+    .blog-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 20px rgba(0, 209, 255, 0.25);
+    }
+
+    .blog-card h2 {
+        color: #00d1ff;
+        margin-bottom: 0.75rem;
+        font-size: 1.3rem;
+    }
+
+    .blog-card p {
+        color: #b0b0b0;
+        line-height: 1.6;
+        margin-bottom: 1rem;
+    }
+
+/* 💬 Comments */
+.comment-card {
+    background: #222;
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    margin-top: 0.75rem;
+    color: #ccc;
+    font-size: 0.9rem;
+}
+
+    .comment-card span {
+        color: #00d1ff;
+        font-weight: 500;
+    }
+
+/* 📝 Forms */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+input[type="text"], input[type="email"], input[type="password"], textarea {
+    background: #1e1e1e;
+    border: 1px solid #333;
+    border-radius: 8px;
+    padding: 0.75rem;
+    color: #e0e0e0;
+    transition: border 0.3s ease, box-shadow 0.3s ease;
+}
+
+    input:focus, textarea:focus {
+        outline: none;
+        border-color: #00d1ff;
+        box-shadow: 0 0 8px #00d1ff;
+    }
+
+button {
+    background: #00d1ff;
+    color: #121212;
+    border: none;
+    border-radius: 8px;
+    padding: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    button:hover {
+        background: #00eaff;
+        box-shadow: 0 0 10px #00d1ff;
+    }
+
+/* 📱 Responsive */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+    }
+
+    .navbar nav a {
+        margin: 0.5rem 0;
+    }
+
+    .main-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ✨ Footer */
+.footer {
+    background: #1e1e1e;
+    text-align: center;
+    padding: 1rem;
+    color: #777;
+    font-size: 0.9rem;
+    border-top: 1px solid #333;
+}

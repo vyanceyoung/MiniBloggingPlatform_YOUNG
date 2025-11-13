@@ -1,0 +1,48 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UNKNØWN BLOGS</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <header class="navbar">
+        <div class="container">
+            <h1 class="logo">UNKNØWN BLOGS</h1>
+
+            <nav>
+                <a asp-controller="Posts" asp-action="Index">Posts</a>
+
+                @* Show links conditionally based on login status *@
+                @if (User.Identity?.IsAuthenticated ?? false)
+                {
+                    <span class="username">Hello, @User.Identity.Name!</span>
+                    <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+                        <button type="submit" class="logout-btn">Logout</button>
+                    </form>
+                }
+                else
+                {
+                    <a asp-controller="Account" asp-action="Login">Login</a>
+                    <a asp-controller="Account" asp-action="Register">Register</a>
+                }
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-container">
+        @RenderBody()
+    </main>
+
+    <footer class="footer">
+        <p>© 2025 UNKNØWN BLOGS — Vyance Gabrielle M. Young</p>
+    </footer>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

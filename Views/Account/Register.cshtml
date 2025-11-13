@@ -1,0 +1,77 @@
+﻿@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="auth-container">
+    <h2>Create Account</h2>
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="error">
+            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+            {
+                <p>@error.ErrorMessage</p>
+            }
+        </div>
+    }
+
+    <form asp-action="Register" method="post">
+        @Html.AntiForgeryToken()
+
+        <input type="text" name="username" placeholder="Username" required />
+        <input type="email" name="email" placeholder="Email" required />
+        <input type="password" name="password" placeholder="Password" required />
+        <button type="submit">Register</button>
+    </form>
+
+    <p>Already have an account? <a asp-action="Login" asp-controller="Account">Login here</a></p>
+</div>
+
+<style>
+    .auth-container {
+        width: 350px;
+        margin: 100px auto;
+        background: #111;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+        text-align: center;
+        color: white;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    input {
+        width: 100%;
+        margin: 0.5rem 0;
+        padding: 0.7rem;
+        border: none;
+        border-radius: 8px;
+        background: #222;
+        color: white;
+    }
+
+    button {
+        background: cyan;
+        border: none;
+        padding: 0.7rem 1.5rem;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 0.5rem;
+        font-weight: 600;
+    }
+
+        button:hover {
+            background: #00bcd4;
+        }
+
+    .error {
+        color: #ff5555;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+
+    a {
+        color: cyan;
+        text-decoration: none;
+    }
+</style>
